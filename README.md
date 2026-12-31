@@ -1,8 +1,10 @@
 # BadgeQuest
 
+**[Open BadgeQuest](https://damartinezjulio.github.io/badgequest/)** · [Try an example profile](https://damartinezjulio.github.io/badgequest/?user=octocat) · [Contribute](CONTRIBUTING.md)
+
 Enter a GitHub username to see public achievements, check the next tier, and learn how to earn each badge. Public lookups work without signing in. Optional GitHub sign-in includes activity from private repositories you select.
 
-![BadgeQuest showing five earned badges, tier indicators, and progress toward Starstruck](docs/desktop.png)
+[![BadgeQuest showing five earned badges, tier indicators, and progress toward Starstruck](docs/desktop.png)](https://damartinezjulio.github.io/badgequest/)
 
 ## Explore a profile
 
@@ -37,7 +39,7 @@ On networks with a private certificate authority, supply your trusted CA bundle 
 
 ## GitHub Pages
 
-The Pages workflow publishes the Vite frontend at the repository path. The separate [Worker API](docs/pages.md) reads public GitHub profiles and handles GitHub App authorization. The API works with public profiles before an app is registered. GitHub sign-in appears when registration is complete. Private sessions on Pages last up to one hour and end on reload. Public links contain only a username.
+The Pages workflow publishes the Vite frontend at the repository path. The separate [Worker API](docs/pages.md) reads public GitHub profiles and handles GitHub App authorization. The API works with public profiles before an app is registered. For private counts, [install BadgeQuest Tracker](https://github.com/apps/badgequest-tracker/installations/new) on the repositories you choose, then sign in with GitHub. Private sessions on Pages last up to one hour and end on reload. Public links contain only a username.
 
 For your own fork, follow the [deployment guide](docs/pages.md) and set the repository variable `BADGEQUEST_API_ORIGIN`. Keep secrets on the API host. A fork does not deploy by default.
 
