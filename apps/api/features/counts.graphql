@@ -1,0 +1,9 @@
+query BadgeQuest {
+  viewer {
+    login
+    merged: pullRequests(first: 1, states: [MERGED]) { totalCount }
+    answers: repositoryDiscussionComments(first: 1, onlyAnswers: true) { totalCount }
+    privateRepos: repositories(first: 1, privacy: PRIVATE) { totalCount }
+    contributionsCollection { contributionCalendar { totalContributions } }
+  }
+}

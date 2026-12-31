@@ -1,0 +1,251 @@
+@media (max-width: 1080px) {
+  .wrap {
+    width: 91%;
+  }
+  #grid {
+    gap: 13px;
+  }
+  .card {
+    padding: 27px 8px 21px;
+  }
+  .card strong {
+    font-size: 16px;
+  }
+  .card small {
+    font-size: 12px;
+  }
+  .badge {
+    width: 100px;
+    height: 100px;
+  }
+  .tier,
+  .state {
+    top: 12px;
+  }
+  .tier {
+    left: 12px;
+  }
+  .state {
+    right: 12px;
+  }
+  .stats {
+    width: 162px;
+  }
+  .identity a {
+    font-size: 19px;
+  }
+}
+@media (max-width: 900px) {
+  #profile {
+    gap: 22px;
+  }
+}
+@media (max-width: 759px) {
+  .wrap {
+    width: 91%;
+  }
+  header .row {
+    height: 62px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 30px;
+  }
+  nav {
+    gap: 16px;
+    font-size: 13px;
+  }
+  #about {
+    display: none;
+  }
+  #theme {
+    width: 33px;
+    height: 33px;
+  }
+  form {
+    width: 100%;
+    gap: 9px;
+    padding: 4px 4px 4px 14px;
+    border-radius: 13px;
+  }
+  form svg {
+    width: 20px;
+  }
+  .primary {
+    font-size: 14px;
+    padding: 0 15px;
+    gap: 8px;
+    height: 40px;
+  }
+  #error {
+    position: static;
+    padding: 0;
+  }
+  #error:not(:empty) {
+    margin-top: 8px;
+  }
+  #profile {
+    flex-wrap: wrap;
+    padding: 22px 0 12px;
+    gap: 15px;
+  }
+  .identity {
+    gap: 10px;
+  }
+  .identity img {
+    width: 46px;
+    height: 46px;
+  }
+  .identity a {
+    font-size: 17px;
+  }
+  .identity span {
+    font-size: 13px;
+  }
+  .identity a svg {
+    width: 13px;
+  }
+  .stats {
+    order: 3;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .stats div {
+    flex: none;
+  }
+  .stats .meter {
+    margin: 0;
+    flex: 1;
+  }
+  .stats em {
+    display: none;
+  }
+  #share {
+    padding: 10px;
+    font-size: 0;
+    gap: 0;
+  }
+  #share span {
+    display: none;
+  }
+  #filters {
+    gap: 18px;
+  }
+  #filters button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 12px 0;
+  }
+  #filters span {
+    font-size: 11px;
+    padding: 1px 6px;
+  }
+  .sort {
+    padding: 8px 4px 8px 8px;
+  }
+  #order,
+  .sort i:last-of-type {
+    display: none;
+  }
+  .sort svg {
+    width: 19px;
+    height: 19px;
+  }
+  .tools {
+    margin-bottom: 16px;
+  }
+  #grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .badge {
+    width: 94px;
+    height: 94px;
+  }
+  .card {
+    border-radius: 15px;
+    padding: 28px 7px 17px;
+    justify-content: start;
+  }
+  .card strong {
+    letter-spacing: -0.4px;
+    font-size: 15px;
+    margin-top: 9px;
+  }
+  .card small {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .state {
+    width: 16px;
+    height: 16px;
+  }
+  .tier {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  .state svg {
+    width: 11px;
+    height: 11px;
+  }
+  footer.wrap {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  #notice {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  #filters {
+    gap: 11px;
+  }
+  #filters button {
+    font-size: 12px;
+  }
+  #guide i {
+    display: none;
+  }
+  .card strong {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover,
+  .card:hover .badge,
+  .brand:hover img,
+  .primary:hover svg {
+    transform: none;
+    translate: none;
+  }
+}
+@media (max-width: 490px) {
+  #filters {
+    gap: clamp(9px, 3.4vw, 16px);
+  }
+  #filters span {
+    display: none;
+  }
+  #filters button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 370px) {
+  #filters {
+    gap: 9px;
+  }
+}

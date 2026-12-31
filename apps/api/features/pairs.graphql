@@ -1,0 +1,19 @@
+query PairPage($cursor: String) {
+  viewer {
+    login id
+    merged: pullRequests(first: 30, after: $cursor, states: [MERGED],
+                          orderBy: {field: CREATED_AT, direction: DESC}) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        id
+        repository { isPrivate }
+        mergeCommit { ...Credit }
+        commits(first: 12) { totalCount nodes { commit { ...Credit } } }
+      }
+    }
+  }
+}
+fragment Credit on Commit {
+  authors(first: 8) { totalCount nodes { user { id } } }
+}

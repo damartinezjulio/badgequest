@@ -1,0 +1,244 @@
+dialog {
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(460px, 94%);
+  border-radius: 20px;
+  max-height: 90dvh;
+  padding: 0;
+  box-shadow: 0 20px 70px #0c18344a;
+}
+dialog::backdrop {
+  background: #111b326b;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#content {
+  padding: 30px;
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  background: var(--soft);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+h2 {
+  margin: 0 30px 16px 0;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+}
+h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+dialog p {
+  color: var(--muted);
+  margin: 8px 0 18px;
+}
+dialog a:not(.primary) {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.detail {
+  text-align: center;
+}
+.detail img {
+  display: block;
+  margin: 0 auto 8px;
+}
+.detail b {
+  font-size: 14px;
+}
+.ladder {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  gap: 3px;
+  margin: 12px 0 20px;
+}
+.ladder div {
+  flex: 1;
+  background: var(--soft);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.ladder b {
+  display: block;
+}
+.ladder .done {
+  color: #08754e;
+  background: #dcf8e9;
+}
+.guideRow {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.guideRow img {
+  width: 46px;
+  height: 46px;
+}
+.guideRow svg {
+  margin-left: auto;
+}
+#back {
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+#link {
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 12px;
+}
+dialog {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 100px #06021050;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+}
+dialog::backdrop {
+  background: #05040b9c;
+  backdrop-filter: blur(8px);
+}
+.ladder .done {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.close {
+  z-index: 2;
+}
+.detail {
+  position: relative;
+}
+.detail img {
+  margin: 0 auto 14px;
+  width: 144px;
+  height: 144px;
+  filter: drop-shadow(0 8px 20px #8466ff26);
+}
+.detail > b {
+  color: var(--accent);
+}
+dialog::backdrop {
+  animation: fade 0.16s ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+dialog.viewer {
+  padding-top: 60px;
+}
+dialog.viewer #content {
+  padding-top: 9px;
+  touch-action: pan-x pinch-zoom;
+}
+dialog.viewer.scroll #content {
+  touch-action: auto;
+}
+dialog.viewer img {
+  touch-action: pan-x pinch-zoom;
+}
+dialog.viewer h2 {
+  text-align: center;
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+dialog.viewer .close {
+  top: 15px;
+  right: 18px;
+}
+.pager {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+  z-index: 2;
+}
+.pager button {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+}
+.pager button:hover {
+  background: var(--soft);
+}
+.pager button:first-child svg {
+  transform: rotate(180deg);
+}
+.pager button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (max-width: 650px) {
+  dialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 23px 23px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    max-height: 94dvh;
+  }
+  #content {
+    padding: 26px 22px;
+  }
+  .detail img {
+    width: 126px;
+    height: 126px;
+  }
+  dialog.viewer h2 {
+    font-size: 23px;
+  }
+}
+dialog.leaving::backdrop {
+  animation: fadeOut 0.16s ease-in both;
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+.guideRow span {
+  text-align: left;
+}
+.guideRow small {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+}
+.guideRow svg {
+  flex-shrink: 0;
+}
+.programs {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.programs summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.programs dt {
+  font-weight: 660;
+}
+.programs dd {
+  margin: 4px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}

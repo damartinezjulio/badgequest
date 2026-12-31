@@ -1,0 +1,6 @@
+Flask>=3.1,<4
+beautifulsoup4>=4.12,<5
+requests>=2.32,<3
+gunicorn>=23,<28
+requests-oauthlib>=2,<3
+cachetools>=5,<8

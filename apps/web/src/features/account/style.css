@@ -1,0 +1,158 @@
+#account {
+  padding: 0 13px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+}
+#account:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#account span {
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.account-dialog ul {
+  padding-left: 20px;
+  font-size: 14px;
+}
+.account-dialog li {
+  margin-bottom: 9px;
+}
+.account-dialog .primary {
+  width: 100%;
+  margin-top: 22px;
+}
+.account-dialog small,
+.account-dialog a:not(.primary),
+#logout {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  margin: 16px auto 0;
+}
+.account-dialog small {
+  color: var(--muted);
+}
+#account-error {
+  color: #df626f;
+}
+#personal-stats {
+  margin: 0 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 22px;
+  font-size: 14px;
+}
+#personal-stats .row b,
+#personal-stats a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+}
+#personal-stats svg {
+  width: 15px;
+  height: 15px;
+}
+#personal-stats a {
+  color: var(--muted);
+  font-size: 13px;
+}
+#personal-stats a:hover {
+  color: var(--accent);
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+}
+.counts strong {
+  display: block;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.counts span,
+.pair-scan span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pair-scan {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#personal-stats button {
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  header nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 759px) {
+  #account {
+    height: 33px;
+    font-size: 13px;
+  }
+  .counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pair-scan {
+    flex-direction: column;
+    align-items: start;
+  }
+  #personal-stats {
+    padding: 16px;
+  }
+}
+@media (max-width: 560px) {
+  #guide {
+    font-size: 0;
+    gap: 0;
+    width: 28px;
+  }
+  #guide i {
+    display: flex;
+  }
+  #account span {
+    max-width: 134px;
+  }
+  header nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  #account {
+    padding: 0 9px;
+  }
+  #account span {
+    max-width: 58px;
+  }
+  #account span span {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  #account {
+    width: 35px;
+    padding: 0;
+    gap: 0;
+  }
+  #account span {
+    display: none;
+  }
+}

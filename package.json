@@ -1,0 +1,21 @@
+{
+  "name": "badgequest",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @badgequest/web",
+    "dev": "npm run dev -w @badgequest/web",
+    "api": "python -m apps.api.app",
+    "test": "npm test -w @badgequest/web && npm run test:api && python -m pytest -q apps/api/tests",
+    "test:e2e": "python tests/e2e/browser.py && python tests/e2e/motion.py && python tests/e2e/hero.py && python tests/e2e/account.py",
+    "format": "prettier --write 'apps/web/src/**/*.{js,css}' apps/web/index.html apps/web/tests/*.js apps/web/vite.config.js",
+    "build:api": "node apps/worker/build.mjs",
+    "test:api": "npm run build:api && node --test apps/worker/test.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "type": "module"
+}

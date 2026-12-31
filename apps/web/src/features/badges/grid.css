@@ -1,0 +1,246 @@
+.tools {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+#filters {
+  gap: 30px;
+  position: relative;
+}
+#filters button {
+  padding: 15px 1px 16px;
+  font-size: 15px;
+  letter-spacing: -0.15px;
+}
+#filters span {
+  font-size: 12px;
+  font-weight: 660;
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+#filters button[aria-pressed='true'] span {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+#filters button[aria-pressed='false']:not(:hover) {
+  color: var(--muted);
+}
+#filters #indicator {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  bottom: -1px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+#filters button {
+  position: relative;
+}
+.sort {
+  position: relative;
+  font-weight: 550;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  height: 40px;
+}
+.sort svg {
+  width: 16px;
+  height: 16px;
+}
+.sort select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.sort:focus-within {
+  outline: 2px solid var(--accent);
+}
+.collection {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.card {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 18px;
+  min-width: 0;
+  padding: 24px 9px;
+  flex-direction: column;
+  gap: 0;
+  transition:
+    border-color 0.24s,
+    background 0.24s,
+    scale 0.22s var(--ease),
+    translate 0.25s var(--ease);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.14;
+  background: radial-gradient(ellipse 60% 56% at 50% 32%, var(--glow, #9891ff), transparent);
+  transition: opacity 0.25s;
+}
+.card[data-key='pull-shark'] {
+  --glow: #f3b74d;
+}
+.card[data-key='pair-extraordinaire'] {
+  --glow: #c4d2fb;
+}
+.card[data-key='quickdraw'] {
+  --glow: #e28236;
+}
+.card[data-key='yolo'] {
+  --glow: #e550b2;
+}
+.card[data-key='public-sponsor'] {
+  --glow: #ed5e98;
+}
+.locked::before {
+  opacity: 0.045;
+}
+.badge {
+  width: 117px;
+  height: 117px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.card .badge {
+  transition:
+    transform 0.4s var(--ease),
+    filter 0.3s,
+    opacity 0.3s;
+}
+.card strong {
+  font-size: 18px;
+  font-weight: 725;
+  letter-spacing: -0.43px;
+  margin-top: 13px;
+}
+.card small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+  letter-spacing: -0.1px;
+  margin-top: 3px;
+}
+.state,
+.tier {
+  position: absolute;
+  top: 15px;
+}
+.tier {
+  font-size: 12px;
+  left: 15px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, currentColor 19%, transparent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-weight: 700;
+  padding: 1px 8px;
+}
+.gold {
+  color: #ffda83;
+}
+.silver {
+  color: #c3cbe0;
+}
+.bronze {
+  color: #f4b98f;
+}
+[data-theme='light'] .gold {
+  color: #88570e;
+}
+[data-theme='light'] .silver {
+  color: #4e5d77;
+}
+[data-theme='light'] .bronze {
+  color: #a25b2b;
+}
+.state {
+  top: 16px;
+  right: 16px;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  color: var(--success);
+  display: grid;
+  place-items: center;
+  border: 1.6px solid;
+}
+.state svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+}
+.locked .state {
+  color: var(--muted);
+  border: 0;
+}
+.locked .state svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.locked .badge {
+  filter: grayscale(0.8);
+  opacity: 0.62;
+}
+@media (hover: hover) {
+  .card:hover {
+    translate: 0 -3px;
+    border-color: color-mix(in srgb, var(--line) 60%, var(--accent));
+    color: inherit;
+  }
+  .card:hover:before {
+    opacity: 0.25;
+  }
+  .card:hover .badge {
+    transform: scale(1.08) rotate(-3deg);
+    filter: none;
+    opacity: 1;
+  }
+}
+#indicator {
+  pointer-events: none;
+  transform-origin: left;
+}
+#grid {
+  touch-action: pan-y pinch-zoom;
+}
+.card.archived small {
+  color: var(--accent);
+  font-weight: 600;
+}
+.card.archived strong {
+  text-wrap: balance;
+  line-height: 1.15;
+}
+.card[data-key='mars-2020-contributor'] {
+  --glow: #ed7857;
+}
+.card[data-key='heart-on-your-sleeve'] {
+  --glow: #eb4a99;
+}
+.card[data-key='arctic-code-vault-contributor'] {
+  --glow: #53beff;
+}

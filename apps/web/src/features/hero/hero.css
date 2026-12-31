@@ -1,0 +1,106 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(100deg, var(--bg) 12%, var(--hero) 72%, var(--bg));
+  border-bottom: 1px solid var(--edge);
+}
+.scene {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 1160px;
+  left: calc(50% + min(26vw, 330px));
+  transform: translateX(-50%);
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent 0%, black 31%, black 89%, transparent 100%);
+}
+#aurora,
+#starfield {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+[data-theme='light'] #starfield {
+  opacity: 0.44;
+}
+[data-theme='light'] #aurora {
+  opacity: 0.65;
+}
+#emblem {
+  width: 262px;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 10px 22px #1e0c6977);
+  pointer-events: none;
+}
+#emblem img,
+#emblem canvas {
+  width: 100%;
+  display: block;
+}
+.hero .wrap {
+  padding: 47px 0 51px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 4.05vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.056em;
+  font-weight: 760;
+}
+.hero p {
+  font-size: 17px;
+  font-weight: 450;
+  margin: 10px 0 25px;
+  letter-spacing: -0.24px;
+  color: color-mix(in srgb, var(--muted), var(--ink) 20%);
+}
+
+@media (max-width: 1080px) {
+  .scene {
+    width: 95vw;
+  }
+}
+
+@media (max-width: 900px) {
+  #emblem {
+    width: 225px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 759px) {
+  .hero .wrap {
+    padding: 28px 0 32px;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 8px 0 20px;
+    max-width: 60%;
+  }
+  h1 {
+    font-size: clamp(30px, 7.9vw, 43px);
+    max-width: 60%;
+    line-height: 1.04;
+  }
+  .scene {
+    left: 79%;
+    width: 90%;
+    height: 73%;
+    mask-image:
+      linear-gradient(0deg, transparent 1%, black 28%),
+      linear-gradient(90deg, transparent 0%, black 40%);
+    mask-composite: intersect;
+  }
+  #emblem {
+    width: min(40vw, 185px);
+    top: 46%;
+  }
+}

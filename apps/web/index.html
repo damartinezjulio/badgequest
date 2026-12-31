@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>BadgeQuest — GitHub Achievement Tracker</title>
+    <meta
+      name="description"
+      content="Discover public GitHub badges, see your next milestone, and learn how to earn each achievement."
+    />
+    <link rel="icon" href="/static/star.svg" />
+    <link rel="preload" href="/static/dm.woff2" as="font" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="%BASE_URL%" class="brand"><img src="/static/star.svg" alt="" />BadgeQuest</a>
+        <nav>
+          <button id="guide" aria-label="Badge guide"><i data-icon="book"></i>Badge guide</button>
+          <button id="about"><i data-icon="circle"></i>How it works</button>
+          <button id="theme" aria-label="Use dark mode"><i data-icon="moon"></i></button>
+          <button id="account" aria-label="Sign in with GitHub">
+            <i data-icon="github"></i><span>Sign in<span> with GitHub</span></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="scene" aria-hidden="true">
+          <canvas id="starfield"></canvas><canvas id="aurora"></canvas>
+          <div id="emblem">
+            <img fetchpriority="high" decoding="async" src="/static/emblem.webp" alt="" />
+            <canvas hidden></canvas>
+          </div>
+        </div>
+        <div class="wrap">
+          <h1>GitHub achievements</h1>
+          <p>Track your badges and discover what to unlock next.</p>
+          <form id="search">
+            <i data-icon="github"></i>
+            <input
+              type="text"
+              id="user"
+              aria-label="GitHub username"
+              placeholder="Enter a GitHub username"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              required
+            />
+            <button class="primary" type="submit">
+              <span>Track</span><i data-icon="arrow"></i>
+            </button>
+          </form>
+          <div id="error" role="alert"></div>
+        </div>
+      </section>
+      <div class="wrap">
+        <div id="loading" role="status"><span class="spin"></span> Looking up achievements…</div>
+        <section id="results" hidden>
+          <div id="profile" class="row"></div>
+          <section id="personal-stats" aria-label="Your GitHub totals" hidden></section>
+          <div class="tools row">
+            <div id="filters" role="group" aria-label="Badge status"></div>
+            <label class="sort"
+              ><i data-icon="sort"></i><span id="order">Default order</span
+              ><i data-icon="chevron"></i>
+              <select aria-label="Sort badges" id="sort">
+                <option>Default order</option>
+                <option>Name A–Z</option>
+                <option>Highest tier</option>
+                <option>Locked first</option>
+              </select></label
+            >
+          </div>
+          <div class="collection"><div id="grid"></div></div>
+          <p id="notice"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap row">
+      <span>BadgeQuest is independent of GitHub.</span
+      ><button id="sources">Data &amp; sources <i data-icon="up"></i></button>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <button class="close" aria-label="Close"><i data-icon="x"></i></button>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
