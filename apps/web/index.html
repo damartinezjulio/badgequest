@@ -9,6 +9,16 @@
       name="description"
       content="Discover public GitHub badges, see your next milestone, and learn how to earn each achievement."
     />
+    <meta property="og:title" content="BadgeQuest · GitHub achievement tracker" />
+    <meta
+      property="og:description"
+      content="Explore your GitHub badges, check the next tier, and discover retired achievements."
+    />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/damartinezjulio/badgequest/main/docs/desktop.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/static/star.svg" />
     <link rel="preload" href="/static/dm.woff2" as="font" crossorigin />
     <link rel="stylesheet" href="/src/style.css" />
@@ -83,8 +93,13 @@
       </div>
     </main>
     <footer class="wrap row">
-      <span>BadgeQuest is independent of GitHub.</span
-      ><button id="sources">Data &amp; sources <i data-icon="up"></i></button>
+      <span>BadgeQuest is independent of GitHub.</span>
+      <div class="footer-links">
+        <a href="https://github.com/damartinezjulio/badgequest" target="_blank" rel="noopener"
+          ><i data-icon="github"></i>View source</a
+        >
+        <button id="sources">Data &amp; sources <i data-icon="up"></i></button>
+      </div>
     </footer>
     <dialog id="modal" aria-labelledby="modal-title">
       <button class="close" aria-label="Close"><i data-icon="x"></i></button>

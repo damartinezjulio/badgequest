@@ -208,6 +208,16 @@ footer.wrap {
   color: var(--muted);
   font-size: 13px;
 }
+.footer-links,
+.footer-links a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer-links a {
+  gap: 7px;
+  font-weight: 600;
+}
 footer svg {
   width: 14px;
 }

@@ -12,7 +12,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.repository == 'damartinezjulio/badgequest' || vars.BADGEQUEST_API_ORIGIN != ''
+    # GitHub requires the owner to enable Pages once in repository settings.
+    if: >-
+      (github.event_name == 'workflow_dispatch' || github.event.repository.has_pages) &&
+      (github.repository == 'damartinezjulio/badgequest' || vars.BADGEQUEST_API_ORIGIN != '')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -29,8 +32,6 @@ jobs:
         env:
           VITE_API_ORIGIN: ${{ vars.BADGEQUEST_API_ORIGIN || 'https://badgequest.elegantamity12.chatgpt.site' }}
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist
